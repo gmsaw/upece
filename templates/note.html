@@ -1,0 +1,137 @@
+<!-- Controls -->
+<div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+    <button id="startButton" class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 transform hover:-translate-y-1 shadow-lg">
+        Mulai Pemindaian
+    </button>
+    <button id="stopButton" class="bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 transform hover:-translate-y-1 shadow-lg" disabled>
+        Hentikan
+    </button>
+</div>
+
+<script>
+    // Elemen DOM
+    const video = document.getElementById('video');
+    const startButton = document.getElementById('startButton');
+    const stopButton = document.getElementById('stopButton');
+    const resultElement = document.getElementById('result');
+    const statusElement = document.getElementById('status');
+    
+    // Variabel global
+    let stream = null;
+    let canvas = document.createElement('canvas');
+    let context = canvas.getContext('2d');
+    let scanning = false;
+    let animationFrameId = null;
+    
+    // Fungsi untuk memulai kamera
+    async function startCamera() {
+        try {
+            statusElement.textContent = 'Mengakses kamera...';
+            
+            // Meminta akses ke kamera
+            stream = await navigator.mediaDevices.getUserMedia({ 
+                video: { 
+                    facingMode: 'environment', // Prefer kamera belakang di perangkat mobile
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 }
+                } 
+            });
+            
+            // Menghubungkan stream ke elemen video
+            video.srcObject = stream;
+            
+            // Menunggu video siap
+            video.onloadedmetadata = () => {
+                video.play();
+                statusElement.textContent = 'Kamera aktif. Arahkan ke kode QR.';
+                startButton.disabled = true;
+                stopButton.disabled = false;
+                startScanning();
+            };
+            
+        } catch (error) {
+            console.error('Error mengakses kamera:', error);
+            statusElement.textContent = 'Gagal mengakses kamera: ' + error.message;
+            
+            // Tampilkan pesan error lebih detail
+            if (error.name === 'NotAllowedError') {
+                resultElement.textContent = 'Error: Akses kamera ditolak. Pastikan Anda mengizinkan akses kamera.';
+            } else if (error.name === 'NotFoundError') {
+                resultElement.textContent = 'Error: Tidak ditemukan kamera yang sesuai.';
+            } else if (error.name === 'NotSupportedError') {
+                resultElement.textContent = 'Error: Browser tidak mendukung akses kamera.';
+            } else {
+                resultElement.textContent = 'Error: ' + error.message;
+            }
+        }
+    }
+    
+    // Fungsi untuk memulai pemindaian
+    function startScanning() {
+        scanning = true;
+        
+        // Mengatur ukuran canvas sesuai dengan video
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        
+        // Fungsi untuk memproses frame
+        function processFrame() {
+            if (!scanning) return;
+            
+            // Menggambar frame video ke canvas
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            // Mendapatkan data gambar dari canvas
+            const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+            
+            // Mencoba mendecode kode QR
+            const code = jsQR(imageData.data, imageData.width, imageData.height);
+            
+            // Jika kode QR ditemukan
+            if (code) {
+                resultElement.textContent = code.data;
+                statusElement.textContent = 'Kode QR berhasil dipindai!';
+                resultElement.classList.add('bg-green-500/20');
+                
+                // Menghentikan pemindaian setelah berhasil
+                setTimeout(() => {
+                    stopCamera();
+                }, 2000);
+            }
+            
+            // Meminta frame berikutnya
+            animationFrameId = requestAnimationFrame(processFrame);
+        }
+        
+        // Memulai loop pemindaian
+        animationFrameId = requestAnimationFrame(processFrame);
+    }
+    
+    // Fungsi untuk menghentikan kamera
+    function stopCamera() {
+        scanning = false;
+        
+        if (animationFrameId) {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = null;
+        }
+        
+        if (stream) {
+            stream.getTracks().forEach(track => track.stop());
+            stream = null;
+        }
+        
+        video.srcObject = null;
+        startButton.disabled = false;
+        stopButton.disabled = true;
+        statusElement.textContent = 'Kamera dihentikan.';
+        resultElement.classList.remove('bg-green-500/20');
+    }
+    
+    // Event listeners
+    startButton.addEventListener('click', startCamera);
+    stopButton.addEventListener('click', stopCamera);
+    
+    // Inisialisasi
+    stopButton.disabled = true;
+</script>

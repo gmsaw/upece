@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanner Lembar Jawaban - Dengan Kunci Jawaban</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-blue-600 text-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-file-alt text-2xl"></i>
+                <h1 class="text-xl font-bold">Scanner Lembar Jawaban</h1>
+            </div>
+            <nav>
+                <ul class="flex space-x-4">
+                    <li><a href="#" class="hover:text-blue-200">Beranda</a></li>
+                    <li><a href="#" class="hover:text-blue-200">Riwayat</a></li>
+                    <li><a href="#" class="hover:text-blue-200">Pengaturan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Configuration Section -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Konfigurasi Ujian</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Exam Settings -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Pengaturan Ujian</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Jumlah Soal</label>
+                            <input type="number" id="total-questions" value="20" 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Pilihan Jawaban</label>
+                            <select id="answer-options" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="ABCD">A, B, C, D</option>
+                                <option value="ABCDE">A, B, C, D, E</option>
+                                <option value="12345">1, 2, 3, 4, 5</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Answer Key Configuration -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Kunci Jawaban</h3>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Masukkan Kunci Jawaban:</label>
+                        <textarea id="answer-key-input" rows="4" 
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                  placeholder="Contoh: 1.A 2.C 3.B 4.D 5.A 6.B 7.C 8.A 9.D 10.B ..."></textarea>
+                        <p class="text-xs text-gray-500 mt-1">Pisahkan dengan spasi, format: nomor.jawaban</p>
+                    </div>
+                    
+                    <button id="load-answer-key" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md w-full">
+                        <i class="fas fa-key mr-2"></i> Muat Kunci Jawaban
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scanner Section -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Pemindai Lembar Jawaban</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Camera Preview -->
+                <div class="bg-gray-800 rounded-lg overflow-hidden relative">
+                    <div id="camera-container" class="aspect-video bg-black flex items-center justify-center">
+                        <div id="camera-placeholder" class="text-white text-center p-4">
+                            <i class="fas fa-camera text-4xl mb-2"></i>
+                            <p>Kamera siap untuk digunakan</p>
+                            <p class="text-sm mt-2">Pastikan lembar jawaban berada dalam bingkai</p>
+                        </div>
+                        <video id="video" class="hidden w-full h-full object-cover" autoplay playsinline></video>
+                        <canvas id="canvas" class="hidden"></canvas>
+                    </div>
+                    <div class="absolute bottom-4 left-0 right-0 flex justify-center">
+                        <button id="start-camera" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-full flex items-center">
+                            <i class="fas fa-camera mr-2"></i> Mulai Kamera
+                        </button>
+                        <button id="capture" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-full flex items-center hidden">
+                            <i class="fas fa-camera-retro mr-2"></i> Ambil Gambar
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Result Preview -->
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Hasil Pindaian</h3>
+                    
+                    <!-- Status Indicator -->
+                    <div id="status-indicator" class="mb-4 p-3 rounded-lg bg-yellow-100 text-yellow-800">
+                        <div class="flex items-center">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            <span>Kamera belum diaktifkan</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Preview Image -->
+                    <div class="mb-4">
+                        <div id="preview-container" class="bg-white border-2 border-dashed border-gray-300 rounded-lg aspect-video flex items-center justify-center">
+                            <div id="preview-placeholder" class="text-center text-gray-500 p-4">
+                                <i class="fas fa-image text-3xl mb-2"></i>
+                                <p>Pratinjau gambar akan muncul di sini</p>
+                            </div>
+                            <img id="preview-image" class="hidden w-full h-full object-contain" src="" alt="Preview">
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="flex space-x-2 mb-4">
+                        <button id="process-image" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded flex-1 flex items-center justify-center disabled:opacity-50" disabled>
+                            <i class="fas fa-cogs mr-2"></i> Proses & Koreksi
+                        </button>
+                        <button id="reset" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded flex-1 flex items-center justify-center">
+                            <i class="fas fa-redo mr-2"></i> Ulang
+                        </button>
+                    </div>
+                    
+                    <!-- Results -->
+                    <div id="results" class="hidden">
+                        <h4 class="font-semibold text-gray-700 mb-2">Hasil Koreksi:</h4>
+                        <div class="bg-white rounded-lg border border-gray-200 p-4 mb-4">
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div class="text-sm text-gray-600">Nama Siswa:</div>
+                                <div class="text-sm font-medium" id="result-name">-</div>
+                                
+                                <div class="text-sm text-gray-600">Nilai:</div>
+                                <div class="text-sm font-medium" id="result-score">-</div>
+                                
+                                <div class="text-sm text-gray-600">Jumlah Benar:</div>
+                                <div class="text-sm font-medium" id="result-correct">-</div>
+                                
+                                <div class="text-sm text-gray-600">Jumlah Salah:</div>
+                                <div class="text-sm font-medium" id="result-wrong">-</div>
+                                
+                                <div class="text-sm text-gray-600">Tidak Dijawab:</div>
+                                <div class="text-sm font-medium" id="result-empty">-</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Detailed Results -->
+                        <div class="bg-white rounded-lg border border-gray-200 p-4">
+                            <h5 class="font-medium text-gray-700 mb-3">Detail Jawaban:</h5>
+                            <div id="answer-details" class="grid grid-cols-5 gap-2 text-xs">
+                                <!-- Answer details will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <button class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded w-full flex items-center justify-center">
+                                <i class="fas fa-save mr-2"></i> Simpan Hasil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Answer Sheet Template -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Template Lembar Jawaban</h2>
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <p class="text-gray-600 mb-4">Gunakan format lembar jawaban berikut untuk hasil terbaik:</p>
+                <div class="bg-white p-4 border border-gray-300 rounded-md">
+                    <div class="text-center font-semibold mb-4">LEMBAR JAWABAN</div>
+                    
+                    <!-- Answer Sheet Preview -->
+                    <div class="grid grid-cols-5 gap-2 mb-4">
+                        <!-- This would be a visual representation of the answer sheet -->
+                        <div class="text-xs p-2 border border-gray-200 text-center">1. A B C D E</div>
+                        <div class="text-xs p-2 border border-gray-200 text-center">2. A B C D E</div>
+                        <div class="text-xs p-2 border border-gray-200 text-center">3. A B C D E</div>
+                        <div class="text-xs p-2 border border-gray-200 text-center">4. A B C D E</div>
+                        <div class="text-xs p-2 border border-gray-200 text-center">5. A B C D E</div>
+                    </div>
+                    
+                    <p class="text-sm text-gray-600 text-center">Pastikan bubble diisi dengan pensil 2B dan tidak ada coretan di luar area jawaban</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Answer Key System
+        let answerKey = {};
+        let examConfig = {
+            totalQuestions: 20,
+            answerOptions: ['A', 'B', 'C', 'D']
+        };
+
+        // DOM Elements
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const startCameraBtn = document.getElementById('start-camera');
+        const captureBtn = document.getElementById('capture');
+        const processImageBtn = document.getElementById('process-image');
+        const resetBtn = document.getElementById('reset');
+        const previewImage = document.getElementById('preview-image');
+        const previewPlaceholder = document.getElementById('preview-placeholder');
+        const cameraPlaceholder = document.getElementById('camera-placeholder');
+        const statusIndicator = document.getElementById('status-indicator');
+        const results = document.getElementById('results');
+        const loadAnswerKeyBtn = document.getElementById('load-answer-key');
+        const answerKeyInput = document.getElementById('answer-key-input');
+        const totalQuestionsInput = document.getElementById('total-questions');
+        const answerOptionsSelect = document.getElementById('answer-options');
+        
+        let stream = null;
+        
+        // Load Answer Key
+        loadAnswerKeyBtn.addEventListener('click', () => {
+            const input = answerKeyInput.value.trim();
+            if (!input) {
+                alert('Masukkan kunci jawaban terlebih dahulu!');
+                return;
+            }
+            
+            try {
+                answerKey = {};
+                const pairs = input.split(/\s+/);
+                
+                pairs.forEach(pair => {
+                    const [number, answer] = pair.split('.');
+                    if (number && answer) {
+                        answerKey[parseInt(number)] = answer.toUpperCase();
+                    }
+                });
+                
+                // Update exam config
+                examConfig.totalQuestions = parseInt(totalQuestionsInput.value) || 20;
+                
+                // Set answer options based on selection
+                const optionType = answerOptionsSelect.value;
+                if (optionType === "ABCD") examConfig.answerOptions = ['A', 'B', 'C', 'D'];
+                else if (optionType === "ABCDE") examConfig.answerOptions = ['A', 'B', 'C', 'D', 'E'];
+                else if (optionType === "12345") examConfig.answerOptions = ['1', '2', '3', '4', '5'];
+                
+                statusIndicator.className = 'mb-4 p-3 rounded-lg bg-green-100 text-green-800';
+                statusIndicator.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        <span>Kunci jawaban berhasil dimuat! (${Object.keys(answerKey).length} soal)</span>
+                    </div>
+                `;
+                
+                console.log('Answer Key Loaded:', answerKey);
+            } catch (error) {
+                alert('Format kunci jawaban tidak valid!');
+                console.error('Error loading answer key:', error);
+            }
+        });
+        
+        // Start camera
+        startCameraBtn.addEventListener('click', async () => {
+            if (Object.keys(answerKey).length === 0) {
+                alert('Muat kunci jawaban terlebih dahulu!');
+                return;
+            }
+            
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        facingMode: 'environment',
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    } 
+                });
+                
+                video.srcObject = stream;
+                video.classList.remove('hidden');
+                cameraPlaceholder.classList.add('hidden');
+                startCameraBtn.classList.add('hidden');
+                captureBtn.classList.remove('hidden');
+                
+                statusIndicator.className = 'mb-4 p-3 rounded-lg bg-green-100 text-green-800';
+                statusIndicator.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        <span>Kamera berhasil diaktifkan. Arahkan ke lembar jawaban.</span>
+                    </div>
+                `;
+            } catch (err) {
+                console.error('Error accessing camera:', err);
+                statusIndicator.className = 'mb-4 p-3 rounded-lg bg-red-100 text-red-800';
+                statusIndicator.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>
+                        <span>Gagal mengakses kamera. Pastikan Anda memberikan izin akses kamera.</span>
+                    </div>
+                `;
+            }
+        });
+        
+        // Capture image
+        captureBtn.addEventListener('click', () => {
+            const context = canvas.getContext('2d');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            const imageDataURL = canvas.toDataURL('image/jpeg');
+            previewImage.src = imageDataURL;
+            previewImage.classList.remove('hidden');
+            previewPlaceholder.classList.add('hidden');
+            
+            processImageBtn.disabled = false;
+            
+            statusIndicator.className = 'mb-4 p-3 rounded-lg bg-blue-100 text-blue-800';
+            statusIndicator.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-camera mr-2"></i>
+                    <span>Gambar berhasil diambil. Klik "Proses & Koreksi" untuk menganalisis.</span>
+                </div>
+            `;
+        });
+        
+        // Process image and evaluate answers
+        processImageBtn.addEventListener('click', () => {
+            if (Object.keys(answerKey).length === 0) {
+                alert('Kunci jawaban belum dimuat!');
+                return;
+            }
+            
+            // Simulate processing
+            statusIndicator.className = 'mb-4 p-3 rounded-lg bg-yellow-100 text-yellow-800';
+            statusIndicator.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-spinner fa-spin mr-2"></i>
+                    <span>Sedang memproses gambar dan mengoreksi jawaban...</span>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                // Simulate scanning and evaluation results
+                const evaluationResult = evaluateAnswers(answerKey, examConfig);
+                
+                // Display results
+                displayResults(evaluationResult);
+                
+                statusIndicator.className = 'mb-4 p-3 rounded-lg bg-green-100 text-green-800';
+                statusIndicator.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        <span>Pemindaian selesai. Hasil telah berhasil dianalisis.</span>
+                    </div>
+                `;
+            }, 2000);
+        });
+        
+        // Reset
+        resetBtn.addEventListener('click', () => {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+            
+            video.classList.add('hidden');
+            cameraPlaceholder.classList.remove('hidden');
+            startCameraBtn.classList.remove('hidden');
+            captureBtn.classList.add('hidden');
+            previewImage.classList.add('hidden');
+            previewPlaceholder.classList.remove('hidden');
+            results.classList.add('hidden');
+            processImageBtn.disabled = true;
+            
+            statusIndicator.className = 'mb-4 p-3 rounded-lg bg-yellow-100 text-yellow-800';
+            statusIndicator.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    <span>Kamera belum diaktifkan</span>
+                </div>
+            `;
+        });
+        
+        // Function to simulate answer evaluation
+        function evaluateAnswers(answerKey, config) {
+            // In a real application, this would use computer vision to detect marked answers
+            // For simulation, we'll generate random answers and compare with the key
+            
+            const studentAnswers = {};
+            let correctCount = 0;
+            let wrongCount = 0;
+            let emptyCount = 0;
+            
+            for (let i = 1; i <= config.totalQuestions; i++) {
+                // Simulate detected answer (random for demo)
+                if (Math.random() > 0.1) { // 90% chance of answering
+                    const randomAnswer = config.answerOptions[
+                        Math.floor(Math.random() * config.answerOptions.length)
+                    ];
+                    studentAnswers[i] = randomAnswer;
+                    
+                    // Compare with answer key
+                    if (answerKey[i] === randomAnswer) {
+                        correctCount++;
+                    } else {
+                        wrongCount++;
+                    }
+                } else {
+                    studentAnswers[i] = null; // Empty answer
+                    emptyCount++;
+                }
+            }
+            
+            // Calculate score (assuming 4 points for correct, -1 for wrong, 0 for empty)
+            const score = (correctCount * 4) + (wrongCount * -1);
+            
+            return {
+                studentName: "Ahmad Fauzi", // In real app, this would be detected from the sheet
+                answers: studentAnswers,
+                correct: correctCount,
+                wrong: wrongCount,
+                empty: emptyCount,
+                score: score
+            };
+        }
+        
+        // Function to display evaluation results
+        function displayResults(result) {
+            document.getElementById('result-name').textContent = result.studentName;
+            document.getElementById('result-score').textContent = result.score;
+            document.getElementById('result-correct').textContent = result.correct;
+            document.getElementById('result-wrong').textContent = result.wrong;
+            document.getElementById('result-empty').textContent = result.empty;
+            
+            // Display detailed answers
+            const answerDetails = document.getElementById('answer-details');
+            answerDetails.innerHTML = '';
+            
+            for (let i = 1; i <= examConfig.totalQuestions; i++) {
+                const studentAnswer = result.answers[i];
+                const correctAnswer = answerKey[i];
+                const isCorrect = studentAnswer === correctAnswer;
+                const isEmpty = studentAnswer === null;
+                
+                let bgColor = 'bg-gray-100';
+                let textColor = 'text-gray-800';
+                
+                if (isEmpty) {
+                    bgColor = 'bg-gray-200';
+                    textColor = 'text-gray-500';
+                } else if (isCorrect) {
+                    bgColor = 'bg-green-100';
+                    textColor = 'text-green-800';
+                } else {
+                    bgColor = 'bg-red-100';
+                    textColor = 'text-red-800';
+                }
+                
+                const answerElement = document.createElement('div');
+                answerElement.className = `p-2 rounded text-center ${bgColor} ${textColor}`;
+                answerElement.innerHTML = `
+                    <div class="font-semibold">${i}</div>
+                    <div class="text-xs">
+                        ${isEmpty ? '-' : studentAnswer} 
+                        ${!isEmpty && !isCorrect ? `(${correctAnswer})` : ''}
+                    </div>
+                `;
+                
+                answerDetails.appendChild(answerElement);
+            }
+            
+            results.classList.remove('hidden');
+        }
+        
+        // Initialize with sample answer key
+        window.addEventListener('DOMContentLoaded', () => {
+            // Preload with sample answer key
+            answerKeyInput.value = "1.A 2.C 3.B 4.D 5.A 6.B 7.C 8.A 9.D 10.B 11.A 12.C 13.B 14.D 15.A 16.B 17.C 18.A 19.D 20.B";
+            loadAnswerKeyBtn.click();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Home - SimpleApp{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <!-- Welcome Section -->
+    <div class="text-center mb-12">
+        <div class="w-24 h-24 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-user text-white text-3xl"></i>
+        </div>
+        <h1 class="text-4xl font-bold text-gray-900 mb-3">Selamat Datang, {{ user.name }}!</h1>
+        <p class="text-gray-600 text-lg max-w-2xl mx-auto">Aplikasi manajemen yang sederhana dan efisien untuk mengelola data peserta, absensi, dan nilai.</p>
+    </div>
+
+    <!-- User Info Card -->
+    <div class="bg-white rounded-xl shadow-sm border p-6 mb-8">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">Informasi Akun</h2>
+            <span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                <i class="fas fa-circle text-xs mr-1"></i> Aktif
+            </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-user text-blue-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 text-sm">Nama Lengkap</p>
+                        <p class="font-semibold text-gray-900">{{ user.name }}</p>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-at text-green-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 text-sm">Email</p>
+                        <p class="font-semibold text-gray-900">{{ user.email }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-user-tag text-purple-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 text-sm">Username</p>
+                        <p class="font-semibold text-gray-900">{{ user.username }}</p>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-orange-50 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-id-card text-orange-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 text-sm">User ID</p>
+                        <p class="font-semibold text-gray-900">{{ user.id }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Menu Utama</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Absensi Menu -->
+            <a href="/absensi" class="group bg-white rounded-xl shadow-sm border p-6 text-center hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-200 transition-colors duration-300">
+                    <i class="fas fa-clipboard-check text-blue-600 text-xl"></i>
+                </div>
+                <h3 class="font-bold text-gray-800 mb-2 text-lg">Absensi</h3>
+                <p class="text-gray-600 text-sm">Kelola kehadiran peserta dengan mudah dan efisien</p>
+            </a>
+
+            <!-- Berita Acara Menu -->
+            <a href="/berita-acara" class="group bg-white rounded-xl shadow-sm border p-6 text-center hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-green-200 transition-colors duration-300">
+                    <i class="fas fa-file-alt text-green-600 text-xl"></i>
+                </div>
+                <h3 class="font-bold text-gray-800 mb-2 text-lg">Berita Acara</h3>
+                <p class="text-gray-600 text-sm">Buat dan kelola berita acara kegiatan</p>
+            </a>
+
+            <!-- Input Nilai Menu -->
+            <a href="/input-nilai" class="group bg-white rounded-xl shadow-sm border p-6 text-center hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-200 transition-colors duration-300">
+                    <i class="fas fa-chart-bar text-purple-600 text-xl"></i>
+                </div>
+                <h3 class="font-bold text-gray-800 mb-2 text-lg">Input Nilai</h3>
+                <p class="text-gray-600 text-sm">Masukkan dan kelola nilai peserta</p>
+            </a>
+
+            <!-- Data Peserta Menu -->
+            <a href="/data-peserta" class="group bg-white rounded-xl shadow-sm border p-6 text-center hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-orange-200 transition-colors duration-300">
+                    <i class="fas fa-users text-orange-600 text-xl"></i>
+                </div>
+                <h3 class="font-bold text-gray-800 mb-2 text-lg">Data Peserta</h3>
+                <p class="text-gray-600 text-sm">Lihat dan kelola data peserta lengkap</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="bg-gradient-to-r from-primary to-secondary rounded-2xl p-8 text-white">
+        <h2 class="text-2xl font-bold mb-8 text-center">Fitur Unggulan</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="text-center">
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="font-semibold mb-2">Keamanan Terjamin</h3>
+                <p class="text-blue-100 text-sm">Sistem authentication yang aman dan terpercaya</p>
+            </div>
+
+            <div class="text-center">
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3 class="font-semibold mb-2">Database SQLite</h3>
+                <p class="text-blue-100 text-sm">Penyimpanan data yang efisien dan cepat</p>
+            </div>
+
+            <div class="text-center">
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="font-semibold mb-2">Desain Modern</h3>
+                <p class="text-blue-100 text-sm">Antarmuka yang intuitif dan mudah digunakan</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

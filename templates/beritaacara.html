@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}Home - SimpleApp{% endblock %}
+
+{% block content %}
+<body class="bg-gray-50 min-h-screen">
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Form Input -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-6">Data Berita Acara</h2>
+                    
+                    <form id="beritaAcaraForm" class="space-y-6">
+                        <!-- Informasi Acara -->
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-700 mb-4">Informasi Acara</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Nama Acara *</label>
+                                    <input type="text" id="namaAcara" required 
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                           placeholder="Masukkan nama acara">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Acara *</label>
+                                    <input type="date" id="tanggalAcara" required 
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Waktu Mulai *</label>
+                                    <input type="time" id="waktuMulai" required 
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Waktu Selesai *</label>
+                                    <input type="time" id="waktuSelesai" required 
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Lokasi Acara *</label>
+                                    <input type="text" id="lokasiAcara" required 
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                           placeholder="Masukkan lokasi acara">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pihak Terkait -->
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-700 mb-4">Pihak Terkait</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Penanggung Jawab *</label>
+                                    <input type="text" id="penanggungJawab" required 
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                           placeholder="Nama penanggung jawab">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Jabatan *</label>
+                                    <input type="text" id="jabatanPJ" required 
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                           placeholder="Jabatan penanggung jawab">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Peserta Hadir</label>
+                                    <input type="number" id="jumlahPeserta" 
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                           placeholder="Jumlah peserta">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Undangan Hadir</label>
+                                    <input type="number" id="jumlahUndangan" 
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                           placeholder="Jumlah undangan">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Isi Berita Acara -->
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-700 mb-4">Isi Berita Acara</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Pembahasan / Agenda *</label>
+                                    <textarea id="pembahasan" required rows="4"
+                                              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                              placeholder="Jelaskan pembahasan atau agenda acara"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Kesimpulan / Keputusan *</label>
+                                    <textarea id="kesimpulan" required rows="4"
+                                              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                              placeholder="Tuliskan kesimpulan atau keputusan acara"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Catatan Tambahan</label>
+                                    <textarea id="catatan" rows="3"
+                                              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                              placeholder="Catatan tambahan (opsional)"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end pt-4">
+                            <button type="button" id="resetBtn" 
+                                    class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 mr-3">
+                                Reset Form
+                            </button>
+                            <button type="submit" 
+                                    class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center">
+                                <i class="fas fa-file-contract mr-2"></i>
+                                Generate Berita Acara
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Preview Berita Acara -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-sm p-6 sticky top-8">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Preview Berita Acara</h2>
+                    
+                    <div id="preview" class="bg-gray-50 border border-gray-200 rounded-lg p-6 min-h-[500px]">
+                        <div class="text-center mb-6">
+                            <h3 class="text-lg font-bold text-gray-800" id="previewJudul">BERITA ACARA</h3>
+                            <p class="text-gray-600" id="previewNamaAcara">Nama Acara</p>
+                        </div>
+                        
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <p class="font-medium text-gray-700">Hari/Tanggal:</p>
+                                <p id="previewTanggal" class="text-gray-600">-</p>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-700">Waktu:</p>
+                                <p id="previewWaktu" class="text-gray-600">-</p>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-700">Tempat:</p>
+                                <p id="previewTempat" class="text-gray-600">-</p>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-700">Yang Hadir:</p>
+                                <p id="previewHadir" class="text-gray-600">-</p>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-700">Pembahasan:</p>
+                                <p id="previewPembahasan" class="text-gray-600">-</p>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-700">Kesimpulan:</p>
+                                <p id="previewKesimpulan" class="text-gray-600">-</p>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-700">Catatan:</p>
+                                <p id="previewCatatan" class="text-gray-600">-</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 pt-6 border-t border-gray-200">
+                            <div class="text-right">
+                                <p class="font-medium text-gray-700">Penanggung Jawab,</p>
+                                <div class="mt-12">
+                                    <p id="previewPenanggungJawab" class="font-medium text-gray-800">-</p>
+                                    <p id="previewJabatan" class="text-gray-600">-</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-center">
+                        <button id="downloadBtn" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center">
+                            <i class="fas fa-file-pdf mr-2"></i>
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('beritaAcaraForm');
+            const resetBtn = document.getElementById('resetBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            
+            // Format tanggal untuk preview
+            function formatDate(dateString) {
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                const date = new Date(dateString);
+                return date.toLocaleDateString('id-ID', options);
+            }
+            
+            // Format waktu untuk preview
+            function formatTime(timeString) {
+                if (!timeString) return '-';
+                return timeString.substring(0, 5);
+            }
+            
+            // Update preview
+            function updatePreview() {
+                // Informasi acara
+                document.getElementById('previewNamaAcara').textContent = 
+                    document.getElementById('namaAcara').value || 'Nama Acara';
+                document.getElementById('previewTanggal').textContent = 
+                    formatDate(document.getElementById('tanggalAcara').value) || '-';
+                
+                const waktuMulai = formatTime(document.getElementById('waktuMulai').value);
+                const waktuSelesai = formatTime(document.getElementById('waktuSelesai').value);
+                document.getElementById('previewWaktu').textContent = 
+                    (waktuMulai && waktuSelesai) ? `${waktuMulai} - ${waktuSelesai} WIB` : '-';
+                
+                document.getElementById('previewTempat').textContent = 
+                    document.getElementById('lokasiAcara').value || '-';
+                
+                // Pihak terkait
+                const jumlahPeserta = document.getElementById('jumlahPeserta').value || '0';
+                const jumlahUndangan = document.getElementById('jumlahUndangan').value || '0';
+                document.getElementById('previewHadir').textContent = 
+                    `${jumlahPeserta} peserta dan ${jumlahUndangan} undangan`;
+                
+                document.getElementById('previewPenanggungJawab').textContent = 
+                    document.getElementById('penanggungJawab').value || '-';
+                document.getElementById('previewJabatan').textContent = 
+                    document.getElementById('jabatanPJ').value || '-';
+                
+                // Isi berita acara
+                document.getElementById('previewPembahasan').textContent = 
+                    document.getElementById('pembahasan').value || '-';
+                document.getElementById('previewKesimpulan').textContent = 
+                    document.getElementById('kesimpulan').value || '-';
+                document.getElementById('previewCatatan').textContent = 
+                    document.getElementById('catatan').value || '-';
+            }
+            
+            // Event listeners untuk update real-time
+            const formInputs = form.querySelectorAll('input, textarea, select');
+            formInputs.forEach(input => {
+                input.addEventListener('input', updatePreview);
+            });
+            
+            // Submit form
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                updatePreview();
+                
+                // Tampilkan notifikasi sukses
+                alert('Berita acara berhasil digenerate! Silakan download PDF jika diperlukan.');
+            });
+            
+            // Reset form
+            resetBtn.addEventListener('click', function() {
+                if (confirm('Apakah Anda yakin ingin mereset form?')) {
+                    form.reset();
+                    updatePreview();
+                }
+            });
+            
+            // Download PDF (simulasi)
+            downloadBtn.addEventListener('click', function() {
+                alert('Fitur download PDF akan segera tersedia!');
+                // Di sini bisa diintegrasikan dengan library seperti jsPDF
+            });
+            
+            // Set tanggal default ke hari ini
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('tanggalAcara').value = today;
+            
+            // Inisialisasi preview
+            updatePreview();
+        });
+    </script>
+</body>
+{% endblock %}

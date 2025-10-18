@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+
+{% block title %}Home - SimpleApp{% endblock %}
+
+{% block content %}
+
+<body class="bg-gray-50 min-h-screen">
+
+    <main class="max-w-7xl mx-auto px-4 py-6">
+        <!-- Mode Selection -->
+        <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-800">Pilih Mode Input</h2>
+                    <p class="text-gray-600">Pilih antara mode scan QR code atau input manual</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex space-x-3">
+                    <button id="scanModeBtn" class="mode-btn active">
+                        <i class="fas fa-qrcode mr-2"></i>
+                        Mode Scan
+                    </button>
+                    <button id="manualModeBtn" class="mode-btn">
+                        <i class="fas fa-keyboard mr-2"></i>
+                        Mode Manual
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Panel Input -->
+            <div class="lg:col-span-2">
+                <!-- Mode Scan -->
+                <div id="scanMode" class="mode-panel active">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Input Nilai dengan Scan QR Code</h3>
+                        
+                        <div class="text-center p-8 border-2 border-dashed border-gray-300 rounded-lg mb-6">
+                            <i class="fas fa-qrcode text-5xl text-gray-400 mb-4"></i>
+                            <p class="text-gray-600 mb-4">Arahkan kamera ke QR Code peserta untuk scan otomatis</p>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium">
+                                <i class="fas fa-camera mr-2"></i>
+                                Aktifkan Kamera
+                            </button>
+                        </div>
+                        
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-info-circle text-blue-500 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-medium text-blue-800">Tips Scanning</p>
+                                    <p class="text-blue-700 text-sm mt-1">
+                                        Pastikan QR Code terlihat jelas di dalam frame kamera. 
+                                        Sistem akan otomatis mendeteksi dan mengisi data peserta.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mode Manual -->
+                <div id="manualMode" class="mode-panel">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Input Nilai Manual</h3>
+                        
+                        <form id="manualForm" class="space-y-6">
+                            <!-- Pencarian Peserta -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Cari Peserta</label>
+                                <div class="flex space-x-3">
+                                    <div class="flex-1">
+                                        <input type="text" id="searchPeserta" 
+                                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                               placeholder="Masukkan ID atau nama peserta">
+                                    </div>
+                                    <button type="button" id="searchBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Data Peserta -->
+                            <div id="pesertaData" class="hidden">
+                                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                                    <h4 class="font-medium text-gray-800 mb-3">Data Peserta</h4>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <p class="text-sm text-gray-600">Nama</p>
+                                            <p id="dataNama" class="font-medium">-</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-600">ID Peserta</p>
+                                            <p id="dataId" class="font-medium">-</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-600">Asal Sekolah</p>
+                                            <p id="dataSekolah" class="font-medium">-</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-600">Kompetisi</p>
+                                            <p id="dataKompetisi" class="font-medium">-</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Input Nilai -->
+                            <div>
+                                <h4 class="font-medium text-gray-800 mb-3">Input Nilai</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Nilai Teori (0-100)</label>
+                                        <input type="number" id="nilaiTeori" min="0" max="100"
+                                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                               placeholder="0-100">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Nilai Praktek (0-100)</label>
+                                        <input type="number" id="nilaiPraktek" min="0" max="100"
+                                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                               placeholder="0-100">
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Nilai Presentasi (0-100)</label>
+                                        <input type="number" id="nilaiPresentasi" min="0" max="100"
+                                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                               placeholder="0-100">
+                                    </div>
+                                </div>
+                                
+                                <!-- Total Nilai -->
+                                <div class="mt-4 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-medium text-gray-700">Total Nilai:</span>
+                                        <span id="totalNilai" class="text-2xl font-bold text-blue-600">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Catatan -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Catatan (Opsional)</label>
+                                <textarea id="catatan" rows="3"
+                                          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                          placeholder="Tambahkan catatan jika diperlukan"></textarea>
+                            </div>
+                            
+                            <div class="flex justify-end pt-4">
+                                <button type="button" id="resetManualBtn" 
+                                        class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 mr-3">
+                                    Reset
+                                </button>
+                                <button type="submit" 
+                                        class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center">
+                                    <i class="fas fa-save mr-2"></i>
+                                    Simpan Nilai
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel Status & Riwayat -->
+            <div class="lg:col-span-1">
+                <div class="space-y-6">
+                    <!-- Status Input -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Status Input</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Total Peserta</span>
+                                <span class="font-medium">24</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Sudah Dinilai</span>
+                                <span class="font-medium text-green-600">12</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Belum Dinilai</span>
+                                <span class="font-medium text-orange-600">12</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm text-gray-600">Progress</span>
+                                <span class="text-sm font-medium">50%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Riwayat Input Terbaru -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Input Terbaru</h3>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-sm">Ahmad Rizki</p>
+                                    <p class="text-xs text-gray-500">ID: P001</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-blue-600">85</p>
+                                    <p class="text-xs text-gray-500">10:25</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-sm">Siti Aminah</p>
+                                    <p class="text-xs text-gray-500">ID: P002</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-blue-600">92</p>
+                                    <p class="text-xs text-gray-500">10:18</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-sm">Budi Santoso</p>
+                                    <p class="text-xs text-gray-500">ID: P003</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-blue-600">78</p>
+                                    <p class="text-xs text-gray-500">10:12</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-4 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 text-sm">
+                            Lihat Semua Riwayat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mode Selection
+            const scanModeBtn = document.getElementById('scanModeBtn');
+            const manualModeBtn = document.getElementById('manualModeBtn');
+            const scanMode = document.getElementById('scanMode');
+            const manualMode = document.getElementById('manualMode');
+            
+            scanModeBtn.addEventListener('click', function() {
+                setActiveMode('scan');
+            });
+            
+            manualModeBtn.addEventListener('click', function() {
+                setActiveMode('manual');
+            });
+            
+            function setActiveMode(mode) {
+                // Update buttons
+                scanModeBtn.classList.toggle('active', mode === 'scan');
+                manualModeBtn.classList.toggle('active', mode === 'manual');
+                
+                // Update panels
+                scanMode.classList.toggle('active', mode === 'scan');
+                manualMode.classList.toggle('active', mode === 'manual');
+            }
+            
+            // Manual Mode Functionality
+            const manualForm = document.getElementById('manualForm');
+            const searchBtn = document.getElementById('searchBtn');
+            const pesertaData = document.getElementById('pesertaData');
+            const resetManualBtn = document.getElementById('resetManualBtn');
+            
+            // Sample data peserta (simulasi database)
+            const samplePeserta = [
+                { id: 'P001', nama: 'Ahmad Rizki', sekolah: 'SMA Negeri 1 Jakarta', kompetisi: 'Programming' },
+                { id: 'P002', nama: 'Siti Aminah', sekolah: 'SMA Negeri 2 Bandung', kompetisi: 'Robotics' },
+                { id: 'P003', nama: 'Budi Santoso', sekolah: 'SMA Negeri 3 Surabaya', kompetisi: 'Mathematics' },
+                { id: 'P004', nama: 'Dewi Lestari', sekolah: 'SMA Negeri 4 Yogyakarta', kompetisi: 'Science' }
+            ];
+            
+            // Search peserta
+            searchBtn.addEventListener('click', function() {
+                const searchTerm = document.getElementById('searchPeserta').value.trim().toUpperCase();
+                
+                if (searchTerm) {
+                    const foundPeserta = samplePeserta.find(p => 
+                        p.id === searchTerm || p.nama.toUpperCase().includes(searchTerm)
+                    );
+                    
+                    if (foundPeserta) {
+                        // Tampilkan data peserta
+                        document.getElementById('dataNama').textContent = foundPeserta.nama;
+                        document.getElementById('dataId').textContent = foundPeserta.id;
+                        document.getElementById('dataSekolah').textContent = foundPeserta.sekolah;
+                        document.getElementById('dataKompetisi').textContent = foundPeserta.kompetisi;
+                        
+                        pesertaData.classList.remove('hidden');
+                    } else {
+                        alert('Peserta tidak ditemukan!');
+                        pesertaData.classList.add('hidden');
+                    }
+                } else {
+                    alert('Masukkan ID atau nama peserta!');
+                }
+            });
+            
+            // Hitung total nilai
+            const nilaiInputs = document.querySelectorAll('input[type="number"]');
+            nilaiInputs.forEach(input => {
+                input.addEventListener('input', calculateTotal);
+            });
+            
+            function calculateTotal() {
+                const teori = parseInt(document.getElementById('nilaiTeori').value) || 0;
+                const praktek = parseInt(document.getElementById('nilaiPraktek').value) || 0;
+                const presentasi = parseInt(document.getElementById('nilaiPresentasi').value) || 0;
+                
+                // Hitung rata-rata
+                const total = Math.round((teori + praktek + presentasi) / 3);
+                document.getElementById('totalNilai').textContent = total;
+            }
+            
+            // Reset manual form
+            resetManualBtn.addEventListener('click', function() {
+                if (confirm('Apakah Anda yakin ingin mereset form?')) {
+                    manualForm.reset();
+                    pesertaData.classList.add('hidden');
+                    document.getElementById('totalNilai').textContent = '0';
+                }
+            });
+            
+            // Submit manual form
+            manualForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!pesertaData.classList.contains('hidden')) {
+                    // Simulasi penyimpanan data
+                    alert('Nilai berhasil disimpan!');
+                    manualForm.reset();
+                    pesertaData.classList.add('hidden');
+                    document.getElementById('totalNilai').textContent = '0';
+                } else {
+                    alert('Silakan cari peserta terlebih dahulu!');
+                }
+            });
+            
+            // Simulasi scan mode
+            const scanCameraBtn = document.querySelector('#scanMode button');
+            scanCameraBtn.addEventListener('click', function() {
+                alert('Fitur scan QR Code akan diaktifkan. Pastikan Anda mengizinkan akses kamera.');
+                // Di sini bisa diintegrasikan dengan library scan QR code seperti jsQR
+            });
+        });
+    </script>
+</body>
+{% endblock %}
